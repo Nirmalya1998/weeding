@@ -351,6 +351,15 @@ function glow(){
   rip.forEach(function(r){var k=(now-r.t)/900;x.strokeStyle='rgba(245,166,35,'+.5*(1-k)+')';x.lineWidth=2;x.beginPath();x.arc(r.x,r.y,10+k*50,0,6.283);x.stroke();});
   if(pts.length||rip.length)requestAnimationFrame(loop);else{run=false;x.clearRect(0,0,innerWidth,innerHeight);}}
 }
+
+/* ===== MUSIC (file song.mp3 next to index.html; starts only after the guest taps the book) ===== */
+var song=$('#song'),mus=$('#mus');
+function setMus(on){mus.setAttribute('aria-pressed',on?'true':'false');}
+song.addEventListener('error',function(){mus.classList.remove('show');});
+mus.addEventListener('click',function(){if(song.paused){song.play().then(function(){setMus(true);}).catch(function(){});}else{song.pause();setMus(false);}});
+document.addEventListener('visibilitychange',function(){if(document.hidden&&!song.paused){song.pause();setMus(false);}});
+function startMusic(){mus.classList.add('show');song.volume=.6;var p=song.play();if(p&&p.then)p.then(function(){setMus(true);}).catch(function(){setMus(false);});}
+
 /* ===== 5.1 OPENING SEQUENCE ===== */
 var gate=$('#gate'),opened=false;
 function openGate(){if(opened)return;opened=true;startMusic();
