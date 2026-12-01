@@ -8,8 +8,8 @@
 MY DETAILS (exactly as given)
 Groom: Nirmalya | Bride: Arpita | Order: Groom & Bride
 Blessing: !! Om Prajapataye Namah !! | Subtitle: Wedding Invitation
-Main date (countdown): 16 TH FEB 2027 6PM Onward.
-Venue: Aamantran Anusthan Bhaban | Address: Mallarpur, Bhirbhum. | Maps link: https://maps.app.goo.gl/mrNtdxJE1mY9R2iS8
+Main date (countdown): 16 TH FEB 2027 6PM Onward. (site is reception-centric: countdown and hero use the reception, 18 TH FEB 2027)
+Venue: Aamantran Anusthan Bhaban | Address: Mallarpur, Bhirbhum. | Maps link: https://maps.app.goo.gl/mrNtdxJE1mY9R2iS8 (not shown on site)
 Reception: 18 TH FEB 2027 6PM Onward.
 Venue: Residence of the Roy Family | Address: Palashon, Purba Barddhaman.
 Maps: https://maps.app.goo.gl/CeZ1etWJ1L1i42EQ6
@@ -105,6 +105,7 @@ h2{font:600 clamp(28px,7vw,40px)/1.2 var(--disp);color:var(--wine);margin:6px 0 
 .tl::before{content:"";position:absolute;left:19px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--rose))}
 .ev{position:relative;margin-bottom:26px}
 .ev .num{position:absolute;left:-56px;top:12px;width:40px;height:40px;border-radius:50%;background:var(--wine);color:#F6E4B0;display:grid;place-items:center;font:600 18px var(--disp);border:2px solid var(--gold)}
+.ev.main{border:2px solid var(--gold);box-shadow:0 14px 34px rgba(122,34,54,.2)}
 .ev h3{font:600 26px var(--disp);color:var(--wine)}
 .ev p{font-size:16px}
 .ev a{color:var(--wine);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
@@ -160,7 +161,7 @@ footer .btn.alt{background:transparent;color:#F6E4B0}
  <div class="bookwrap">
   <button class="book" id="book" aria-label="Open the invitation">
    <span class="page">Nirmalya &amp; Arpita</span>
-   <span class="cover"><span class="seal"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#F6E4B0"/></svg></span><b>Nirmalya</b><small>&amp;</small><b>Arpita</b><small>16 TH FEB 2027</small></span>
+   <span class="cover"><span class="seal"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#F6E4B0"/></svg></span><b>Nirmalya</b><small>&amp;</small><b>Arpita</b><small>18 TH FEB 2027</small></span>
   </button>
   <span class="ring"></span>
  </div>
@@ -183,7 +184,7 @@ footer .btn.alt{background:transparent;color:#F6E4B0}
  <p class="bless rv">!! Om Prajapataye Namah !!</p>
  <h1 class="names rv" style="--d:.15s">Nirmalya<i>&amp;</i>Arpita</h1>
  <p class="sub rv" style="--d:.3s">Wedding Invitation</p>
- <p class="hdate rv" style="--d:.4s">16 TH FEB 2027</p>
+ <p class="hdate rv" style="--d:.4s">Reception on 18 TH FEB 2027</p>
  <a class="btn rv" style="--d:.5s" href="#countdown">Save the Date</a>
  <p class="scrollhint" aria-hidden="true">Scroll &#8595;</p>
 </section>
@@ -208,7 +209,7 @@ footer .btn.alt{background:transparent;color:#F6E4B0}
   <div><b id="cdD">0</b><span>Days</span></div><div><b id="cdH">0</b><span>Hours</span></div>
   <div><b id="cdM">0</b><span>Minutes</span></div><div><b id="cdS">0</b><span>Seconds</span></div></div>
   <p id="married">Just Married</p>
-  <div class="gline"></div><p>16 TH FEB 2027 6PM Onward.</p></div>
+  <div class="gline"></div><p>Reception: 18 TH FEB 2027 6PM Onward.</p></div>
 </section>
 
 <!-- ===== 5.5 VENUE DETAILS ===== -->
@@ -250,11 +251,10 @@ footer .btn.alt{background:transparent;color:#F6E4B0}
 'use strict';
 /* ===== DATA (copied exactly) ===== */
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var MAIN={date:'16 TH FEB 2027 6PM Onward.',name:'Aamantran Anusthan Bhaban',addr:'Mallarpur, Bhirbhum.',map:'https://maps.app.goo.gl/mrNtdxJE1mY9R2iS8'};
 var REC={date:'18 TH FEB 2027 6PM Onward.',name:'Residence of the Roy Family',addr:'Palashon, Purba Barddhaman.',map:'https://maps.app.goo.gl/CeZ1etWJ1L1i42EQ6'};
-var FN=[{n:'Wedding',d:'16 FEB 2027',day:'Tuesday',t:'6:00 PM',v:'Aamantran Anusthan Bhaban, Mallarpur, Bhirbhum',map:MAIN.map},
+var FN=[{n:'Wedding',d:'16 FEB 2027',day:'Tuesday',t:'6:00 PM',v:'Aamantran Anusthan Bhaban, Mallarpur, Bhirbhum',map:''},
         {n:'Reception',d:'18 FEB 2027',day:'Thursday',t:'6:30 PM',v:'Residence of the Roy Family, Palashon, Purba Barddhaman',map:REC.map}];
-var TARGET=Date.parse('2027-02-16T18:00:00+05:30'); // fixed IST offset
+var TARGET=Date.parse('2027-02-18T18:00:00+05:30'); // fixed IST offset
 var $=function(s){return document.querySelector(s)};
 
 /* ===== CORNER GARLANDS ===== */
@@ -271,15 +271,15 @@ function vblock(title,o,showMap){
  h+='<a class="btn rv" target="_blank" rel="noopener" href="'+o.map+'">Get Directions</a>';}
  return h+'</div>';
 }
-$('#venues').innerHTML=vblock('Wedding',MAIN,false)+vblock('Reception',REC,true);
+$('#venues').innerHTML=vblock('Reception',REC,true);
 
 /* ===== EVENTS TIMELINE ===== */
-$('#tl').innerHTML=FN.map(function(f,i){return '<div class="ev card rv" style="--d:'+i*.15+'s"><span class="num">'+(i+1)+'</span><h3>'+f.n+'</h3><p>'+f.d+' &middot; '+f.day+'</p><p>'+f.t+'</p><p>'+f.v+'</p>'+(f.map?'<a target="_blank" rel="noopener" href="'+f.map+'">Directions</a>':'')+'</div>';}).join('');
+$('#tl').innerHTML=FN.map(function(f,i){return '<div class="ev card rv'+(f.map?' main':'')+'" style="--d:'+i*.15+'s"><span class="num">'+(i+1)+'</span><h3>'+f.n+'</h3><p>'+f.d+' &middot; '+f.day+'</p><p>'+f.t+'</p><p>'+f.v+'</p>'+(f.map?'<a target="_blank" rel="noopener" href="'+f.map+'">Directions</a>':'')+'</div>';}).join('');
 
 /* ===== CALENDAR (.ics, all functions) ===== */
 $('#ics').onclick=function(){
  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invitation//EN'];
- [['Wedding','20270216T123000Z','20270216T153000Z',FN[0].v],['Reception','20270218T130000Z','20270218T160000Z',FN[1].v]].forEach(function(e,i){
+ [['Reception','20270218T130000Z','20270218T160000Z',FN[1].v]].forEach(function(e,i){
   L.push('BEGIN:VEVENT','UID:nirmalya-arpita-'+i+'@invite','DTSTAMP:20260101T000000Z','DTSTART:'+e[1],'DTEND:'+e[2],'SUMMARY:'+e[0]+' - Nirmalya & Arpita','LOCATION:'+e[3].replace(/,/g,'\\,'),'END:VEVENT');});
  L.push('END:VCALENDAR');
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='Nirmalya-Arpita-wedding.ics';document.body.appendChild(a);a.click();a.remove();};
