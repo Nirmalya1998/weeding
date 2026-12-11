@@ -241,8 +241,7 @@ footer .btn.alt{background:transparent;color:#F6E4B0}
  <div class="gline"></div>
  <p>With love, the Roy Family</p>
  <p>Dipankar Roy<br>9339875100</p>
- <a class="btn" id="rsvp" target="_blank" rel="noopener" href="#">RSVP on WhatsApp</a>
- <button class="btn alt" id="lant">Release a Wish Lantern</button>
+ <a class="btn" id="rsvp" target="_blank" rel="noopener" href="#">Contact on WhatsApp</a>
 </footer>
 
 
@@ -291,10 +290,14 @@ function tick(){var d=TARGET-Date.now();
 tick();setInterval(tick,1000);
 
 /* ===== RSVP ===== */
-$('#rsvp').href='https://wa.me/919339875100?text='+encodeURIComponent('Hi, I will attend the wedding of Arpita and Nirmalya.');
+$('#rsvp').href='https://wa.me/919339875100?text='+encodeURIComponent('Hi, I Am Attending Nirmalya and Arpita Wedding.');
 
-/* ===== WISH LANTERNS ===== */
-$('#lant').onclick=function(){for(var i=0;i<3;i++){var l=document.createElement('div');l.className='lantern';l.style.left=(15+i*30+Math.random()*10)+'%';l.style.animationDelay=(i*.6)+'s';l.style.setProperty('--sw',(Math.random()*60-30)+'px');document.body.appendChild(l);setTimeout(function(x){x.remove()},10000,l);}};
+/* ===== WISH LANTERNS (float up on their own every 3-4 seconds while the footer is on screen) ===== */
+function lanterns(){if(RM)return;var cur=document.querySelectorAll('.lantern').length;if(cur>=6)return;var l=document.createElement('div');l.className='lantern';l.style.left=(10+Math.random()*80)+'%';l.style.setProperty('--sw',(Math.random()*60-30)+'px');document.body.appendChild(l);setTimeout(function(x){x.remove()},10000,l);}
+var lanTimer=null;
+function lanLoop(){lanterns();lanTimer=setTimeout(lanLoop,3000+Math.random()*1000);}
+new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!lanTimer&&!RM)lanLoop();}else{clearTimeout(lanTimer);lanTimer=null;}},{threshold:.2}).observe($('footer'));
+document.addEventListener('visibilitychange',function(){if(document.hidden){clearTimeout(lanTimer);lanTimer=null;}});
 
 /* ===== SCROLL REVEAL ===== */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
